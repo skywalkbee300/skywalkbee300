@@ -1,6 +1,6 @@
 # Backend Developer
 
-Java와 Spring Boot를 중심으로 백엔드를 개발합니다. 외부 서비스 연동부터 Linux·AWS 배포까지 경험했고, 요청이 실패하거나 결과가 늦게 도착했을 때 데이터와 화면에 무엇이 남는지도 살핍니다.
+Java와 Spring Boot로 백엔드를 개발합니다. 좌석 예매의 동시 요청 처리와 외부 음성 합성 연동을 구현했고, Linux·AWS 환경에서 테스트 서버 배포도 맡았습니다.
 
 ## Projects
 
