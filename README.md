@@ -1,47 +1,29 @@
-<p align="center"><b>Backend Developer · Java & Spring Boot</b></p>
-<p align="center">
-백엔드 API부터 서버 배포까지 직접 연결합니다.<br>
-요청의 성공뿐 아니라, 실패 이후에 남는 데이터와 처리 결과도 확인합니다.
-</p>
+# Backend Developer
 
-<br>
+Java와 Spring Boot를 중심으로 백엔드를 개발합니다. 외부 서비스 연동부터 Linux·AWS 배포까지 경험했고, 요청이 실패하거나 결과가 늦게 도착했을 때 데이터와 화면에 무엇이 남는지도 살핍니다.
 
-## Featured Projects
+## Projects
 
-<table>
-<tr>
-<td width="50%" valign="top">
-<h3><a href="https://github.com/skywalkbee300/ticket-war">Ticket War</a></h3>
-<p>실시간 야구장 좌석 예매 서비스</p>
-<ul>
-<li>여러 좌석의 전체 성공 또는 전체 실패 처리</li>
-<li>Redis 잠금과 트랜잭션을 활용한 좌석 선점</li>
-<li>예약·결제·티켓 서비스 분리와 Kafka 연동</li>
-</ul>
-<p><code>Spring Boot</code> <code>PostgreSQL</code> <code>Redis</code> <code>Kafka</code></p>
-</td>
-<td width="50%" valign="top">
-<h3><a href="https://github.com/skywalkbee300/eeum">EEUM</a></h3>
-<p>어르신과 가족을 연결하는 스마트 돌봄 서비스</p>
-<ul>
-<li>외부 음성 합성 서버와 메시지 데이터 연결</li>
-<li>웹훅 누락에 대비한 작업 상태 조회</li>
-<li>Linux·AWS 환경 구성과 Jenkins 자동 배포</li>
-</ul>
-<p><code>Spring Boot</code> <code>MySQL</code> <code>AWS</code> <code>Jenkins</code></p>
-</td>
-</tr>
-</table>
+### [Ticket War](https://github.com/skywalkbee300/ticket-war) · 야구장 좌석 예매
 
-## Team Projects
+여러 좌석을 한 번에 선택했을 때 하나라도 이미 선점됐다면, 이번 요청으로는 어떤 좌석도 새로 잡히지 않도록 구현했습니다. Redis Lua 스크립트로 대상 좌석의 잠금 상태를 함께 확인하고, Spring 트랜잭션 안에서 모든 좌석의 선점 가능 여부를 검증한 뒤 예약을 저장했습니다.
 
-| 프로젝트 | 서비스 | 담당 |
-| --- | --- | --- |
-| [DONT](https://github.com/ChickenBearTang/dont) | 저축·소비·커뮤니티 기반 금융 관리 | 커뮤니티·회원 BE/FE |
-| [SUDA](https://github.com/not-found-suda/suda) | 농인 부모와 청인 자녀를 위한 수어·음성 소통 | Android |
+실패 테스트에서는 오류 응답뿐 아니라 기존 좌석 상태가 유지되고 새 예약 저장 메서드가 호출되지 않는지도 확인했습니다. 예약·결제·티켓을 별도 서비스로 나눈 뒤에는 Kafka 이벤트로 처리 결과를 전달하고, 예약이 실패하면 결제를 취소하는 흐름도 구현했습니다.
 
-## Technologies
+### [EEUM](https://github.com/skywalkbee300/eeum) · 어르신과 가족을 잇는 스마트 돌봄 서비스
 
-<img src="https://skillicons.dev/icons?i=java,spring,postgres,mysql,redis,docker,aws,linux&perline=8" alt="Java, Spring, PostgreSQL, MySQL, Redis, Docker, AWS, Linux">
+가족이 보낸 메시지를 음성으로 들을 수 있도록 외부 음성 합성 서버를 연동했습니다. 음성 생성이 늦어져도 텍스트는 먼저 읽을 수 있게 메시지를 저장하고, 음성이 준비되면 작업 ID로 원래 메시지를 찾아 결과를 연결했습니다.
 
-React · TypeScript를 활용한 웹 화면 개발 경험도 있습니다.
+테스트 서버에서 일부 완료 웹훅이 도착하지 않아, 미완료 작업을 주기적으로 조회하는 경로를 유지했습니다. AWS EC2에 Spring Boot 서버를 배포하고 RDS 연결을 설정했으며, GitLab과 Jenkins를 연동해 테스트 서버 배포를 자동화했습니다.
+
+### [DONT](https://github.com/ChickenBearTang/dont) · 저축·소비 관리 서비스
+
+저축과 소비 내역을 관리하고, 구매 전에 다른 사용자에게 의견을 구할 수 있는 서비스입니다. 커뮤니티·회원 기능을 맡아 Spring Boot API와 React·TypeScript 화면을 개발했습니다.
+
+### [SUDA](https://github.com/not-found-suda/suda) · 수어·음성 소통 서비스
+
+농인 부모와 청인 자녀의 대화를 돕는 서비스입니다. 기기에서 수어를 인식한 뒤 결과를 자막과 음성으로 전달하며, 팀에서 Android 앱 개발을 맡았습니다.
+
+## Tech Stack
+
+![Java, Spring, PostgreSQL, MySQL, Redis, Docker, AWS, Linux](https://skillicons.dev/icons?i=java,spring,postgres,mysql,redis,docker,aws,linux&perline=8)
